@@ -1,30 +1,40 @@
-
 pipeline {
     agent any
+
     stages {
-        stage('maven clean and validate'){
-            steps{
-                // #script execute
-                // multiple commands script
-                sh '''
-                mvn clean
-                mvn validate
-                '''
-                //Single command script
-                // sh 'mvn clean'
+        stage('maven clean and validate') {
+            steps {
+                dir("/var/lib/jenkins/workspace/Ditto/dotnet") {
+
+                    // #script execute
+                    // multiple commands script
+                    sh '''
+                    mvn clean
+                    mvn validate
+                    '''
+
+                    //Single command script
+                    // sh 'mvn clean'
+                }
             }
         }
-        stage('maven compile and test'){
-            steps{
-                sh '''
-                mvn compile
-                mvn test
-                '''
+
+        stage('maven compile and test') {
+            steps {
+                dir("/var/lib/jenkins/workspace/Ditto/dotnet") {
+                    sh '''
+                    mvn compile
+                    mvn test
+                    '''
+                }
             }
         }
-        stage('maven package'){
-            steps{
-                sh 'mvn package'
+
+        stage('maven package') {
+            steps {
+                dir("/var/lib/jenkins/workspace/Ditto/dotnet") {
+                    sh 'mvn package'
+                }
             }
         }
     }
